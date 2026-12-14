@@ -21,7 +21,9 @@ python3 -m venv .venv
 python3 -m http.server 8000 --directory site
 ```
 
-Open http://127.0.0.1:8000/ . Never run study.py against the original results directory: it refuses to overwrite it. reproduce.py creates a temporary input-attested Git directory and validates a fresh complete census. It currently requires all nine scientific bodies to match exactly on the tested runtime. The first same-Mac reproduction passed; cross-platform bit identity is not assumed, and a different-platform failure must be preserved and reviewed rather than silently waived.
+Open http://127.0.0.1:8000/ . Never run study.py against the original results directory: it refuses to overwrite it. reproduce.py creates a temporary input-attested Git directory and validates a fresh complete census. It currently requires all nine scientific bodies to match exactly on the tested runtime. The first same-Mac reproduction passed. First Linux CI stopped on raw scalar byte inequality before deployment; that failed run remains preserved. The supplemental [portability review](PORTABILITY_REVIEW.md) implements the already registered cross-platform numerical and native tie-multiset contract and preserves complete fresh results separately. Cross-platform bit identity is not claimed.
+
+READING.md is an immutable reading-time ledger; its last entry predates the protocol and outcomes. Current completed scientific evidence is in FINDINGS.md and the receipts below.
 
 ## Evidence
 
