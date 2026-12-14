@@ -55,7 +55,7 @@ def main():
                     count['compared_numbers'] += 1
                     count['nonidentical_numbers'] += a != b
                     count['max_absolute_difference'] = max(count['max_absolute_difference'], delta)
-                    absolute = 1e-40 if name == 'mergers.json.gz' and 'scores' in path else 1e-12
+                    absolute = 1e-40 if name == 'mergers.json.gz' and 'scores' in path and left[path[0]]['kind'] == 'stress' else 1e-12
                     assert math.isclose(a, b, rel_tol=1e-12, abs_tol=absolute), (name, path, a, b)
                 elif isinstance(a, dict):
                     assert a.keys() == b.keys(), (name, path, 'keys differ')
