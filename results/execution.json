@@ -1,0 +1,17 @@
+{
+  "commit": "c135e5ed2b97c4ee1ef6a2df1f3a06e0dbea0379",
+  "source_sha256": {
+    "study.py": "617714228adec9bbb5769c2ed19fb94d216e328a980fb5d72f6897b3e21c7eea",
+    "cohort.py": "9fdcf3d4c6a15a50d7424df2c6f0761fe43903e0c680912b998d4f0da17a5c3b",
+    "operators.py": "143a8a46faa593c495849bdd857b845f5f618f2e7c251fe2cb0feba06b99426b",
+    "native.py": "07d737a46529307d8914a5bbf0854962b68203f08441499686c00de9f0e64ae3",
+    "check_results.py": "e74c0fa49c1f112b44b3b123b4f3a2e43a13ab2a76c18b4214957f87aee4d9e5",
+    "PROTOCOL.md": "7619db9030a96c2623c376ea19fdd187c7fe90fb28a152cec281c2cd011c9c11",
+    "vendor/linear_di.py": "3f7f3cc905eee16419dba4097b0a88a1e36e3d7fe0c5e6350e0bf5f509824ce5"
+  },
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "numpy": "2.4.4",
+  "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+  "native_numeric_dtype": "float64",
+  "no_model_or_gpu_execution": true
+}

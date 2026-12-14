@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Split Evidence · Follow the evidence pipeline</title>
+    <meta
+      name="description"
+      content="Inspect preprocessing, row identity and dependent-test decisions in a source-bound dataset-inference diagnostic."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to review desk</a>
+    <header>
+      <a class="brand" href="#">SPLIT <span>EVIDENCE</span></a>
+      <div class="header-actions">
+        <a href="#source">Source &amp; limits</a
+        ><button id="theme" aria-pressed="false">Dark view</button>
+      </div>
+    </header>
+    <main>
+      <section class="opening">
+        <p class="eyebrow">DATASET INFERENCE / AN INDEPENDENT DIAGNOSTIC</p>
+        <h1>Between a score<br />and a claim.</h1>
+        <p class="intro">
+          Preprocessing can change a score. Repeated tests can change what it
+          means. Follow both, without turning a small p-value into a
+          training-data verdict.
+        </p>
+        <div class="opening-foot">
+          <a href="#desk" class="primary"
+            >Open the review desk <span aria-hidden="true">↘</span></a
+          >
+          <p>
+            Related to Maini and colleagues’<br /><a
+              href="https://arxiv.org/pdf/2406.06443v1"
+              >LLM Dataset Inference</a
+            >
+          </p>
+        </div>
+      </section>
+      <aside class="findings" aria-label="Bounded study findings">
+        <p>
+          <strong>98 / 355</strong
+          ><span
+            >Returning nonempty scalar fixtures differed from the intended
+            contract.</span
+          >
+        </p>
+        <p>
+          <strong>1,103 / 1,199</strong
+          ><span
+            >Rows mixed identities in the tested optional per-feature deletion
+            path.</span
+          >
+        </p>
+        <p class="scope">
+          Authored software and probability fixtures.
+          <b>No language-model forward passes or paper-model reproduction.</b>
+        </p>
+      </aside>
+      <section id="desk" tabindex="-1" class="desk">
+        <div class="desk-heading">
+          <div>
+            <p class="eyebrow">THE REVIEW DESK</p>
+            <h2>Inspect one step.</h2>
+          </div>
+          <button id="export" disabled>
+            Export review <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+        <p id="load-state" role="status">Loading the checked fixtures…</p>
+        <button id="retry" hidden>Retry loading</button>
+        <div id="ready" hidden>
+          <nav class="workspaces" aria-label="Review workspaces">
+            <button
+              data-view="merger"
+              aria-controls="merger-panel"
+              aria-pressed="true"
+            >
+              01 · Repeated tests</button
+            ><button
+              data-view="preprocess"
+              aria-controls="preprocess-panel"
+              aria-pressed="false"
+            >
+              02 · Preprocessing</button
+            ><button
+              data-view="identity"
+              aria-controls="identity-panel"
+              aria-pressed="false"
+            >
+              03 · Row identity
+            </button>
+          </nav>
+          <div class="trace">
+            <div>
+              <button id="next">
+                Next step <span aria-hidden="true">→</span></button
+              ><button id="play">Play trace</button>
+            </div>
+            <p id="step" role="status"></p>
+          </div>
+          <section id="merger-panel" aria-label="Repeated test review">
+            <div class="section-heading">
+              <div>
+                <h3>Ten splits. Three evidence rules.</h3>
+                <p>
+                  The inputs are assumed-valid p-values. The methods answer
+                  different questions; none verifies the model’s training
+                  history.
+                </p>
+              </div>
+              <label
+                >Strict threshold α<select
+                  id="alpha"
+                  aria-label="Strict threshold"
+                >
+                  <option value="0.1">10%</option>
+                  <option value="0.05">5%</option>
+                  <option value="0.01">1%</option>
+                </select></label
+              >
+            </div>
+            <div class="presets" aria-label="Probability examples">
+              <button data-preset="steady">Ten steady values</button
+              ><button data-preset="small">One small value</button
+              ><button data-preset="disagree">One disagreement</button>
+            </div>
+            <div id="probabilities" class="probabilities"></div>
+            <p id="probability-error" class="error" role="alert"></p>
+            <div id="merger-results">
+              <svg
+                id="merger-chart"
+                viewBox="0 0 760 310"
+                role="img"
+                aria-label="Three exact mathematical merger results and the chosen threshold"
+              ></svg>
+              <div id="merger-readout" class="readout"></div>
+              <p class="hint">
+                Bar lengths are numerical displays. Threshold decisions use
+                exact decimal-rational arithmetic. Every displayed method always
+                uses all ten inputs.
+              </p>
+              <details>
+                <summary>
+                  Read the exact values and saved-grid reference
+                </summary>
+                <pre id="exact-values"></pre>
+              </details>
+            </div>
+            <section class="dependence">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">A SEPARATE AUTHORED CONSTRUCTION</p>
+                  <h3>Dependence changes the picture.</h3>
+                </div>
+                <button id="zoom" aria-pressed="false">
+                  Zoom vertical scale
+                </button>
+              </div>
+              <div class="controls">
+                <label
+                  >Rank family<select id="family" aria-label="Rank family">
+                    <option value="comonotone">
+                      Comonotone · ranks move together
+                    </option>
+                    <option value="shifted">
+                      Shifted · evenly offset ranks
+                    </option>
+                    <option value="alternating">
+                      Alternating · reversed ranks
+                    </option>
+                  </select></label
+                ><label
+                  >Probability power<select
+                    id="power"
+                    aria-label="Probability power"
+                  >
+                    <option value="1">1 · discrete uniform null</option>
+                    <option value="2">2 · authored alternative</option>
+                    <option value="4">4 · authored alternative</option>
+                  </select></label
+                >
+              </div>
+              <p id="dependence-context"></p>
+              <svg
+                id="calibration-chart"
+                viewBox="0 0 760 300"
+                role="img"
+                aria-label="Exact rejection fractions for three methods at three fixed thresholds"
+              ></svg>
+              <div id="calibration-values" class="table-scroll" tabindex="0" aria-label="Rejection counts; scroll horizontally on narrow screens"></div>
+              <div class="rank-loader">
+                <label for="rank"
+                  >Load a saved rank
+                  <output id="rank-label">0 of 999</output></label
+                ><input
+                  id="rank"
+                  type="range"
+                  min="0"
+                  max="999"
+                  step="1"
+                  value="0"
+                /><button id="load-rank">Use this vector above</button>
+              </div>
+              <p class="hint">
+                Each curve enumerates exactly 1,000 ranks. These are
+                mathematical constructions, not measured model detection rates.
+                Bonferroni is also shown where it outperforms the other rules.
+              </p>
+            </section>
+          </section>
+          <section
+            id="preprocess-panel"
+            aria-label="Scalar preprocessing review"
+            hidden
+          >
+            <h3>When the tail count is zero.</h3>
+            <p>
+              Array length is the operator’s input size, not the paper’s final
+              t-test query budget. The saved native function remains unchanged.
+            </p>
+            <div class="controls">
+              <label
+                >Array length<select id="length" aria-label="Array length">
+                  <option>0</option>
+                  <option>1</option>
+                  <option>2</option>
+                  <option>5</option>
+                  <option>10</option>
+                  <option selected>20</option>
+                  <option>39</option>
+                  <option>40</option>
+                  <option>41</option>
+                  <option>80</option>
+                  <option>100</option>
+                  <option>1000</option>
+                </select></label
+              ><label
+                >Value pattern<select id="pattern" aria-label="Value pattern">
+                  <option value="ramp">Ramp</option>
+                  <option value="reversed">Reversed ramp</option>
+                  <option value="constant">Constant</option>
+                  <option value="alternating">Alternating</option>
+                  <option value="spike">Final spike</option>
+                </select></label
+              ><label
+                >Outlier mode<select id="mode" aria-label="Outlier mode">
+                  <option>zero</option>
+                  <option selected>mean</option>
+                  <option>mean+p-value</option>
+                  <option>clip</option>
+                  <option>randomize</option>
+                  <option>keep</option>
+                  <option>p-value</option>
+                </select></label
+              >
+            </div>
+            <p id="scalar-status" role="status"></p>
+            <div id="scalar-outcomes" class="outcomes"></div>
+            <svg
+              id="scalar-chart"
+              viewBox="0 0 760 300"
+              role="img"
+              aria-label="Input, native and guarded values by output position"
+            ></svg>
+            <p class="hint">
+              The horizontal position is the output index. The source scalar
+              function does not return row IDs; the guarded result does. Empty
+              inputs and native exceptions stay visible.
+            </p>
+            <div class="window-controls">
+              <button id="scalar-prev">Previous values</button
+              ><output id="scalar-window"></output
+              ><button id="scalar-next">Next values</button>
+            </div>
+            <label class="window-range" for="scalar-position"
+              >Value window<input
+                id="scalar-position"
+                type="range"
+                min="0"
+                max="0"
+                step="8"
+                value="0"
+                aria-describedby="scalar-window"
+            /></label>
+            <div id="scalar-table" class="table-scroll"></div>
+            <details>
+              <summary>Read this complete scalar fixture and warnings</summary>
+              <pre id="scalar-full"></pre>
+            </details>
+            <details class="normalization">
+              <summary>Inspect normalization and the fitting reference</summary>
+              <div class="controls">
+                <label
+                  >Normalization length<select
+                    id="norm-length"
+                    aria-label="Normalization length"
+                  >
+                    <option>2</option>
+                    <option>5</option>
+                    <option selected>20</option>
+                    <option>40</option>
+                    <option>80</option>
+                  </select></label
+                ><label
+                  >Normalization template<select
+                    id="norm-pattern"
+                    aria-label="Normalization template"
+                  >
+                    <option value="shifted">Shifted values</option>
+                    <option value="scaled">Scaled values</option>
+                    <option value="constant">Constant reference</option>
+                    <option value="alternating">Alternating values</option>
+                  </select></label
+                ><label
+                  >Requested normalization<select
+                    id="norm-mode"
+                    aria-label="Requested normalization"
+                  >
+                    <option>no</option>
+                    <option selected>train</option>
+                    <option>combined</option>
+                  </select></label
+                >
+              </div>
+              <p id="norm-status" role="status"></p>
+              <div id="norm-table" class="table-scroll"></div>
+              <p id="norm-reference"></p>
+              <details>
+                <summary>Read the complete normalization fixture</summary>
+                <pre id="norm-values"></pre>
+              </details>
+              <p>
+                The isolated native main call always uses its default train
+                reference. Matching values in a particular fixture do not
+                establish that a differently named mode was honored.
+              </p>
+              <details>
+                <summary>Read the six stored-reference checks</summary>
+                <pre id="fit-values"></pre>
+              </details>
+            </details>
+          </section>
+          <section id="identity-panel" aria-label="Row identity review" hidden>
+            <div class="section-heading">
+              <div>
+                <h3>Equal lengths. Different observations.</h3>
+                <p>
+                  The optional per-feature deletion path can stack values from
+                  different rows. Follow the original IDs, then compare the
+                  stronger no-trimming control.
+                </p>
+              </div>
+              <label
+                >Matrix rows<select id="row-count" aria-label="Matrix rows">
+                  <option>40</option>
+                  <option>41</option>
+                  <option>80</option>
+                  <option>100</option>
+                  <option>1000</option>
+                </select></label
+              >
+            </div>
+            <div class="presets" aria-label="Row comparison">
+              <button data-row-stage="2">Native restacking</button
+              ><button data-row-stage="3">Joint mask</button
+              ><button data-row-stage="0">No trimming</button>
+            </div>
+            <p id="identity-status" role="status"></p>
+            <svg
+              id="identity-chart"
+              viewBox="0 0 760 430"
+              role="img"
+              aria-label="Original row IDs linked across two feature columns"
+            ></svg>
+            <div id="identity-comparisons" class="readout"></div>
+            <div class="window-controls">
+              <button id="row-prev">Previous rows</button
+              ><output id="row-window"></output
+              ><button id="row-next">Next rows</button>
+            </div>
+            <label class="window-range" for="row-position"
+              >Row window<input
+                id="row-position"
+                type="range"
+                min="0"
+                max="0"
+                step="12"
+                value="0"
+                aria-describedby="row-window"
+            /></label>
+            <div id="row-table" class="table-scroll"></div>
+            <p class="hint">
+              Joint removal uses the union of the selected row IDs and retains
+              fewer observations. It is not an equal-budget predictive
+              comparison. The no-trimming control also preserves identity.
+            </p>
+            <details>
+              <summary>Read the complete matrix fixture</summary>
+              <pre id="identity-full"></pre>
+            </details>
+          </section>
+        </div>
+      </section>
+      <details id="source" class="source">
+        <summary>
+          Source, assumptions and what this study does not establish
+        </summary>
+        <div class="reading">
+          <p>
+            This independent diagnostic relates to Maini, Jia, Papernot and
+            Dziedzic,
+            <a href="https://arxiv.org/pdf/2406.06443v1"
+              >LLM Dataset Inference: Did you train on my dataset?</a
+            >
+            The preprint was read in full; the later published prose changes
+            were reviewed. It is not a reproduction of the paper’s Pythia
+            experiments.
+          </p>
+          <p>
+            Only two pinned native NumPy functions and one isolated call
+            statement execute. The optional per-feature deletion path and
+            small-array cases do not show that the paper’s selected final-score
+            trimming failed. There are 420 authored scalar configurations,
+            including 35 intentionally empty fixtures, 60 normalization cases,
+            five identity matrices and 52,766 mathematical merger cases.
+          </p>
+          <p>
+            The paper assumes IID suspect/validation data, a genuinely unseen
+            validation set and access to model loss. This desk cannot certify
+            those assumptions. A low p-value is not a membership probability or
+            legal ownership finding. Maximum-p and Bonferroni are established
+            controls with different purposes; no universally stronger method or
+            general calibration proof is claimed.
+          </p>
+          <p>
+            Both the first and expanded independent checks are retained. Every
+            saved scientific body reproduced on the recorded local runtime.
+            Cross-platform bit identity is not assumed. Manual accessibility and
+            performance evidence is recorded separately. No scores, entered
+            values or review files are sent anywhere by this app.
+          </p>
+          <p>
+            Source algorithms and their MIT notices remain attributed to their
+            authors. Full protocol, original results and validation accompany
+            the repository release.
+          </p>
+        </div>
+      </details>
+      <footer>
+        Harsh Kashyap · Independent research and application. Source code
+        retains its authors’ credit.
+      </footer>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

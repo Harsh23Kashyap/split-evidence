@@ -1,0 +1,34 @@
+{
+  "first_executed_commit": "c135e5ed2b97c4ee1ef6a2df1f3a06e0dbea0379",
+  "executed_sources": {
+    "study.py": {
+      "path": "study.py",
+      "sha256": "617714228adec9bbb5769c2ed19fb94d216e328a980fb5d72f6897b3e21c7eea"
+    },
+    "cohort.py": {
+      "path": "cohort.py",
+      "sha256": "9fdcf3d4c6a15a50d7424df2c6f0761fe43903e0c680912b998d4f0da17a5c3b"
+    },
+    "operators.py": {
+      "path": "operators.py",
+      "sha256": "143a8a46faa593c495849bdd857b845f5f618f2e7c251fe2cb0feba06b99426b"
+    },
+    "native.py": {
+      "path": "native.py",
+      "sha256": "07d737a46529307d8914a5bbf0854962b68203f08441499686c00de9f0e64ae3"
+    },
+    "check_results.py": {
+      "path": "executed/check_results.py",
+      "sha256": "e74c0fa49c1f112b44b3b123b4f3a2e43a13ab2a76c18b4214957f87aee4d9e5"
+    },
+    "PROTOCOL.md": {
+      "path": "PROTOCOL.md",
+      "sha256": "7619db9030a96c2623c376ea19fdd187c7fe90fb28a152cec281c2cd011c9c11"
+    },
+    "vendor/linear_di.py": {
+      "path": "vendor/linear_di.py",
+      "sha256": "3f7f3cc905eee16419dba4097b0a88a1e36e3d7fe0c5e6350e0bf5f509824ce5"
+    }
+  },
+  "note": "Original checker preserved byte-for-byte in executed/; current checker adds explicitly documented coverage checks over unchanged first outputs."
+}

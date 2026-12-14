@@ -1,0 +1,34 @@
+[
+  {
+    "file": "scalar.json.gz",
+    "uncompressed_sha256": "b9a5e27a7854a1709818637756c2456562d0d0f7363efe173e753eb56143f171"
+  },
+  {
+    "file": "rows.json",
+    "uncompressed_sha256": "54d56ae1274cd83ef23f0175427324ac9937034549f81e6ae14b218845332337"
+  },
+  {
+    "file": "normalization.json",
+    "uncompressed_sha256": "331423ad298a3471e56b219ff6fc97da49469fd2d6c59a642811b3f803126a7e"
+  },
+  {
+    "file": "fitting.json",
+    "uncompressed_sha256": "fe4fc36c2abf98c4d6dfee497a1f8bc74c686745317846581f7ff26d713de5f3"
+  },
+  {
+    "file": "mergers.json.gz",
+    "uncompressed_sha256": "763f4666274de9d68ad94f8294168313b3df50fffad32d9762fe1894c913a4ff"
+  },
+  {
+    "file": "invalid.json",
+    "uncompressed_sha256": "8c39132b60b91ec5e64617ae21174ef741b6763efe4dac57e62fb3dcf1e36dbe"
+  },
+  {
+    "file": "source-isolation.json",
+    "uncompressed_sha256": "b47547c32d43fe64bcec39c5bdf423834bf45ac35ed9807200777eb749b7e224"
+  },
+  {
+    "file": "summary.json",
+    "uncompressed_sha256": "95c5fa87a5c6e9bc7f661c43f64b824c551515de66f0e7d7ccdb4a19a1d92452"
+  }
+]

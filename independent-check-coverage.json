@@ -1,0 +1,320 @@
+{
+  "state": "passed",
+  "scalar_cases": 420,
+  "normalization_cases": 60,
+  "row_cases": 5,
+  "fit_reference_cases": 6,
+  "merger_cases": 52766,
+  "literal_stress_outside_tolerance": [
+    52758,
+    52759,
+    52760,
+    52761,
+    52762,
+    52763,
+    52764,
+    52765
+  ],
+  "all_literal_formula_values_checked": 52766,
+  "maximum_literal_absolute_difference": "5.86831615329685249253407338028049468994140625E-16",
+  "exact_rejection_counts": [
+    {
+      "family": "comonotone",
+      "power": 1,
+      "method": "bonferroni_minimum",
+      "counts_at_alpha_001_005_01": [
+        0,
+        4,
+        9
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "comonotone",
+      "power": 1,
+      "method": "maximum_p",
+      "counts_at_alpha_001_005_01": [
+        9,
+        49,
+        99
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "comonotone",
+      "power": 1,
+      "method": "source_product",
+      "counts_at_alpha_001_005_01": [
+        1,
+        5,
+        10
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "comonotone",
+      "power": 2,
+      "method": "bonferroni_minimum",
+      "counts_at_alpha_001_005_01": [
+        31,
+        70,
+        99
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "comonotone",
+      "power": 2,
+      "method": "maximum_p",
+      "counts_at_alpha_001_005_01": [
+        99,
+        223,
+        316
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "comonotone",
+      "power": 2,
+      "method": "source_product",
+      "counts_at_alpha_001_005_01": [
+        31,
+        71,
+        102
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "comonotone",
+      "power": 4,
+      "method": "bonferroni_minimum",
+      "counts_at_alpha_001_005_01": [
+        177,
+        265,
+        316
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "comonotone",
+      "power": 4,
+      "method": "maximum_p",
+      "counts_at_alpha_001_005_01": [
+        316,
+        472,
+        562
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "comonotone",
+      "power": 4,
+      "method": "source_product",
+      "counts_at_alpha_001_005_01": [
+        178,
+        267,
+        319
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "shifted",
+      "power": 1,
+      "method": "bonferroni_minimum",
+      "counts_at_alpha_001_005_01": [
+        0,
+        40,
+        90
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "shifted",
+      "power": 1,
+      "method": "maximum_p",
+      "counts_at_alpha_001_005_01": [
+        0,
+        0,
+        0
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "shifted",
+      "power": 1,
+      "method": "source_product",
+      "counts_at_alpha_001_005_01": [
+        0,
+        0,
+        0
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "shifted",
+      "power": 2,
+      "method": "bonferroni_minimum",
+      "counts_at_alpha_001_005_01": [
+        310,
+        700,
+        990
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "shifted",
+      "power": 2,
+      "method": "maximum_p",
+      "counts_at_alpha_001_005_01": [
+        0,
+        0,
+        0
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "shifted",
+      "power": 2,
+      "method": "source_product",
+      "counts_at_alpha_001_005_01": [
+        0,
+        0,
+        0
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "shifted",
+      "power": 4,
+      "method": "bonferroni_minimum",
+      "counts_at_alpha_001_005_01": [
+        1000,
+        1000,
+        1000
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "shifted",
+      "power": 4,
+      "method": "maximum_p",
+      "counts_at_alpha_001_005_01": [
+        0,
+        0,
+        0
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "shifted",
+      "power": 4,
+      "method": "source_product",
+      "counts_at_alpha_001_005_01": [
+        0,
+        0,
+        0
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "alternating",
+      "power": 1,
+      "method": "bonferroni_minimum",
+      "counts_at_alpha_001_005_01": [
+        0,
+        8,
+        18
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "alternating",
+      "power": 1,
+      "method": "maximum_p",
+      "counts_at_alpha_001_005_01": [
+        0,
+        0,
+        0
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "alternating",
+      "power": 1,
+      "method": "source_product",
+      "counts_at_alpha_001_005_01": [
+        0,
+        0,
+        0
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "alternating",
+      "power": 2,
+      "method": "bonferroni_minimum",
+      "counts_at_alpha_001_005_01": [
+        62,
+        140,
+        198
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "alternating",
+      "power": 2,
+      "method": "maximum_p",
+      "counts_at_alpha_001_005_01": [
+        0,
+        0,
+        0
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "alternating",
+      "power": 2,
+      "method": "source_product",
+      "counts_at_alpha_001_005_01": [
+        0,
+        0,
+        0
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "alternating",
+      "power": 4,
+      "method": "bonferroni_minimum",
+      "counts_at_alpha_001_005_01": [
+        354,
+        530,
+        632
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "alternating",
+      "power": 4,
+      "method": "maximum_p",
+      "counts_at_alpha_001_005_01": [
+        0,
+        0,
+        124
+      ],
+      "denominator": 1000
+    },
+    {
+      "family": "alternating",
+      "power": 4,
+      "method": "source_product",
+      "counts_at_alpha_001_005_01": [
+        0,
+        0,
+        0
+      ],
+      "denominator": 1000
+    }
+  ],
+  "scope": "Complete authored oracles; no model inference, general calibration or ownership verdict"
+}

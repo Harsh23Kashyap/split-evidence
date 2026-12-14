@@ -1,0 +1,5 @@
+# Independent checker coverage follow-up
+
+The original first checker passed before outcome review. Subsequent review found that it checked literal-formula finite range for every case and full rational stress differences, but did not bound literal-formula arithmetic against the exact product on every nonstress case. It also checked all eight invalid-merger refusal states without asserting every saved invalid payload.
+
+The follow-up checker adds those checks over the unchanged first outputs. A1e-14absolute rounding envelope covers the literal binary64 translation; the stricter prospectively frozen stress tolerance remains separately reported as failures, not silently relaxed. This envelope does not change the stable merger tolerance or any exact rejection decisions. No cases, scientific outputs or source operators were changed. The first checker remains inspectable in commitc135e5e; the actual executed checker/source hashes remain in the first execution receipt. Save the enhanced result separately rather than replacing the first check.
