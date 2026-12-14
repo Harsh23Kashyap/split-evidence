@@ -29,6 +29,13 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Independently check and freshly reproduce sealed study
         run: python verify_release.py
+      - name: Preserve complete fresh portability evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scientific-portability-${{ github.run_attempt }}
+          path: qa/portability*
+          if-no-files-found: warn
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
